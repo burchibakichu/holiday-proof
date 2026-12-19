@@ -51,7 +51,7 @@ Respond ONLY with valid JSON matching this exact structure:
         "Content-Type": "application/json",
     }
     payload = {
-        "model": "llama-3.3-70b-versatile",
+        "model": "qwen/qwen3.8-27b",
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": f"Transcript:\n{transcript}"},
@@ -61,6 +61,8 @@ Respond ONLY with valid JSON matching this exact structure:
     }
 
     resp = requests.post(url, headers=headers, json=payload, timeout=60)
+    if not resp.ok:
+        print(f"Groq error {resp.status_code}: {resp.text}")
     resp.raise_for_status()
     content = resp.json()["choices"][0]["message"]["content"]
     return json.loads(content)
