@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holiday Proof — Festive Voice & Call Scam Shield</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="container">
+        <header>
+            <h1>Holiday Proof</h1>
+            <p class="subtitle">Drop a suspicious festive call recording or WhatsApp voice note to detect scam tactics,
+                get a risk score, and generate a family warning.</p>
+        </header>
+
+        <section class="card upload-section">
+            <div id="dropZone" class="drop-zone">
+                <p id="fileLabel">Drag & drop an audio file (.mp3, .wav, .m4a, .ogg, .webm) or click to browse</p>
+                <input type="file" id="fileInput" accept="audio/*" hidden />
+            </div>
+
+            <div class="actions">
+                <button id="recordBtn" class="btn secondary">Record Voice Note</button>
+                <button id="analyzeBtn" class="btn primary" disabled>Analyze Audio</button>
+            </div>
+
+            <audio id="audioPreview" controls hidden></audio>
+            <p id="statusText" class="status" hidden></p>
+        </section>
+
+        <section id="resultSection" class="card result-section" hidden>
+            <div class="result-header">
+                <div>
+                    <span class="label">Verdict</span>
+                    <h2 id="verdictText">—</h2>
+                </div>
+                <div class="score-box">
+                    <span class="label">Risk Score</span>
+                    <span id="scoreText" class="score">—</span>
+                </div>
+            </div>
+
+            <div class="block">
+                <h3>Detected Tactics</h3>
+                <div id="tacticsList" class="tags"></div>
+            </div>
+
+            <div class="block">
+                <h3>Why it was flagged</h3>
+                <p id="explanationText"></p>
+            </div>
+
+            <div class="block">
+                <h3>Recommended Action</h3>
+                <p id="actionText" class="action-highlight"></p>
+            </div>
+
+            <div class="block">
+                <div class="block-header">
+                    <h3>Family WhatsApp Warning</h3>
+                    <button id="copyBtn" class="btn small">Copy Message</button>
+                </div>
+                <p id="warningText" class="warning-box"></p>
+            </div>
+
+            <div class="block">
+                <h3>Transcript</h3>
+                <p id="transcriptText" class="transcript"></p>
+                <p id="s3KeyText" class="meta"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
